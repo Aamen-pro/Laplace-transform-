@@ -1,0 +1,286 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0"><channel><title><![CDATA[Aamen]]></title><description><![CDATA[Obsidian digital garden]]></description><link>http://github.com/dylang/node-rss</link><image><url>site-lib/media/favicon.png</url><title>Aamen</title><link/></image><generator>Webpage HTML Export plugin for Obsidian</generator><lastBuildDate>Wed, 23 Dec 2026 14:40:43 GMT</lastBuildDate><atom:link href="site-lib/rss.xml" rel="self" type="application/rss+xml"/><pubDate>Wed, 23 Dec 2026 14:40:36 GMT</pubDate><ttl>60</ttl><dc:creator/><item><title><![CDATA[Laplace Transform]]></title><description><![CDATA["O Allah, grant us understanding, beneficial knowledge, and strong memory.""اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين، اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، إنك على كل شيء قدير”What this note is
+A unified explanation of Chapter 9, combining the lecture explanations, worked examples, and handwritten notes. The guide follows the chapter's progression from the transform itself to its use in analysing LTI systems and reducing block diagrams.
+The central idea: the Laplace Transform moves a signal from the time domain into the -domain, where hard operations (convolution, differentiation, integration) become simple algebra. That single change is why the whole chapter uses it.
+Why transforms are useful and what the Laplace Transform represents.
+The bilateral Laplace Transform, the complex -plane, and convergence.
+Standard signals and their Laplace Transforms.
+Poles, zeros, and the Region of Convergence (ROC).
+The main properties of the Laplace Transform.
+The relationship between the Laplace and Fourier Transforms.
+The Inverse Laplace Transform and partial-fraction expansion.
+LTI systems, impulse response, and transfer functions.
+Block-diagram elements, algebra, and reduction.
+A unified formula sheet and common mistakes.
+A continuous-time signal is usually written as . This is its time-domain representation: it tells us how the signal changes with time.Some operations are not easy to perform directly in the time domain. For example, convolution involves multiplication, shifting, and integration. Differential equations can also become lengthy when solved directly.The Laplace Transform provides another representation of the same signal:
+: the original continuous-time signal.
+: its representation in the complex-frequency domain, also called the -domain.
+: a complex variable.
+The important advantage is that operations that are complicated in the time domain often become simpler algebraic operations in the -domain. In particular, convolution becomes multiplication.Key idea
+The transform does not change the physical signal. It gives us a different mathematical representation that is often easier to analyse.
+The lecture introduces the transform as a tool for studying and analysing continuous-time Linear Time-Invariant (LTI) systems.Its main benefits are:
+It provides useful tools for analysing continuous-time LTI systems.
+It extends the usefulness فائدة of Fourier analysis to signals and systems for which the Fourier Transform may not converge.
+It converts convolution, time shifts, differentiation, and integration into manageable algebraic operations.
+It makes it possible to describe an LTI system using its transfer function.
+The Laplace Transform is used for continuous-time signals. The corresponding transform commonly used for discrete-time signals is the Z-Transform, which is a different topic.A key idea behind transform methods is that complex exponentials behave especially simply when applied to LTI systems.If an LTI system has impulse response , then its output iswhere denotes convolution.Suppose the input is a complex exponential:ThenDefineTherefore,The output has the same exponential form as the input; only its multiplying coefficient changes. In this sense,the complex exponential is an eigenfunction of an LTI system, and is the corresponding eigenvalue.Why this matters
+This explains why the Laplace Transform is so useful: it represents signals using exponential components and describes the system's effect through a function of .
+The chapter uses the bilateral Laplace Transform:The integration covers the entire time axis, from negative infinity to positive infinity.ليه اسمه Bilateral؟
+لأننا بنعمل Integration من الاتجاهين: الNegative Time: من إلى صفر.
+الPositive Time: من صفر إلى . The variable is complex:where: is the real part. is the imaginary part.
+.
+Substituting into the kernel givesThis decomposition is important: controls the exponential growth or decay and therefore strongly affects convergence.
+يعني بيحدد هل الإشارة بعد الضرب في الـ Kernel هتزيد ولا تقل مع الزمن، وبالتالي بيؤثر على Convergence. contributes oscillation. Its magnitude is one, so it does not itself cause exponential growth.
+ده مسؤول عن Oscillation، يعني التغير الدوري أو الاهتزازي.
+Thus,Not just frequency
+The Laplace Transform is therefore a function of a complex variable, not merely a function of frequency.
+<img src="blob:/319f585e-d582-4777-83de-5144db1b69c6" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 430px; max-width: 100%;">
+The complex -plane has two axes:
+Horizontal axis: the real axis, .
+Vertical axis: the imaginary axis, .
+Every point in this plane represents a possible complex value of .The Laplace Transform may converge for some values of and fail to converge for others. The set of values for which the integral converges is called the Region of Convergence (ROC).Incomplete without the ROC
+The transform is not fully specified by its algebraic expression alone. Its ROC is also required.
+Definition — Region of Convergence (ROC)
+The Region of Convergence is the set of all complex values of for which the Laplace Transform integral produces a finite value.
+In short: is in the ROC exists (does not blow up).
+For a given , the transform is
+If this integral settles يستقر on a finite value, exists and belongs to the ROC.
+If it grows without bound or does not settle, the integral diverges and is outside the ROC.
+ال ROC (منطقة التقارب) هي المنطقة الي بيكون فيها قيمة محدودة (Finite) مش بمالانهاية.
+لما نقول إن التكامل بيتقارب Converges، معناها إن النتيجة بتوصل لقيمة محدودة.
+أما لو النتيجة بتتجه إلى Infinity أو مش بتستقر، بنقول إن التكامل Diverges.
+The practical test (absolute convergence). We check whether the integral of the magnitude is finite:Why only the real part matters. Write . Since , the oscillatory factor never affects size:So the convergence of the integral depends only on , not on . That is why ROC boundaries are always described using .Consider two signals.Goal. Find the bilateral Laplace Transform ofwhere is the unit step.Why the integral starts at . By definition,Since for and for , the lower half of the integral vanishes يختفي and only the positive-time part remains:Step 1 — Integrate.Step 2 — Make the upper limit vanish. The term decays only if(this is exactly the convergence condition; without it the integral diverges).Result. Under that condition,Reading the result
+The pole sits at . Because the signal is right-sided, the ROC is the right half-plane to the right of that pole: .
+Goal. Find the bilateral Laplace Transform ofThis is the left-sided mirror image of Example A.Why the integral ends at . Since for and for , only the negative-time part survives:The minus sign in front comes from the leading minus in .Step 1 — Integrate.Step 2 — Make the lower limit vanish. As , the exponent only ifso that . Again this is the convergence condition.Result. Under that condition,Reading the result
+The pole is still at , but now the ROC lies to its left: .
+Both signals have the same algebraic expression:But their ROCs are different:Always include the ROC
+Writing only is incomplete. The ROC tells us which time-domain signal is represented. Always include the ROC when specifying a bilateral Laplace Transform.
+The handwritten notes organise the ROC rules into eight useful properties. They fall into three groups:
+Geometry: Properties 1 and 3 — what shape the ROC has.
+Poles and rational transforms: Properties 2 and 7 — where the ROC cannot go.
+Time direction: Properties 4, 5, 6 and 8 — which region the signal selects.
+Idea. For a fixed real part , changing changes only the oscillatory تذبذبي factor , whose magnitude is one.Consequence. If a real value belongs to the ROC, then every point with that same real part and any imaginary part also belongs to it.Result. The ROC is always a vertical half-plane or vertical strip in the -plane — never a curved region.For a rational transform,a pole is a value of that makes the denominator zero after common factors are cancelled.
+At a genuine pole, becomes unbounded, so a pole cannot lie inside the ROC.
+A zero does not cause divergence, so the ROC may contain zeros.
+Example: Poles vs. zeros
+Poles are excluded from the ROC. Zeros are not a problem.
+Suppose is nonzero only over a finite interval , andOver a finite interval, the factor is bounded for every finite , so the weighted integral stays finite.==Result. The ROC is the entire finite -plane. excluding 0 or or ==A right-sided signal is zero before some starting time and extends towards .If the line belongs to the ROC, then every value with a larger real part also belongs:Why? For positive time, increasing adds extra decay to ; it cannot make the positive-time tail grow faster.A left-sided signal extends towards and is zero after some ending time.If is in the ROC, then all values with smaller real parts also belong:Why? For negative time, decreasing gives stronger decay in the weighted integral.A two-sided signal has nonzero parts extending in both time directions. Split it aswhere is right-sided and is left-sided.For the total transform to exist, both component transforms must converge:The intersection is generally a vertical strip bounded by two real-part values.Because the ROC cannot contain poles, pole locations separate the possible regions. Depending on the signal's direction, the ROC can:
+Extend to the right of a pole.
+Extend to the left of a pole.
+Lie between two poles.
+The ROC never crosses a genuine pole.For a rational , the time direction picks the region:These rules are especially useful when identifying a signal from its rational transform and ROC.The ROC is always a vertical region of the -plane. Draw it in four steps:
+Mark the poles with .
+Mark the zeros with .
+Shade the ROC as a vertical shaded region.
+Never shade a genuine pole — the transform does not exist there.
+Example. For poles at and :Key idea. The poles fix the possible boundaries; the time-domain direction selects which region applies.IfthenROC rule. The sum converges wherever both transforms converge, soThe intersection is a lower bound: the ROC can be larger if algebraic cancellation removes a pole from the sum.Step 1 — Transform each term.Step 2 — Combine into a single fraction.Step 3 — Intersect the component ROCs.The intersection keeps the stricter boundary:When a signal is a linear combination of real or complex exponentials, its Laplace Transform usually becomes a rational expression — a ratio of two polynomials:where: is the numerator polynomial. is the denominator polynomial.
+Writing the transform in this numerator-over-denominator form is what makes its poles and zeros easy to read off.A zero is a value of that makes the numerator vanish:
+At a zero, the transform itself becomes zero — provided the denominator is not also zero there.
+Zeros are marked with in the -plane.
+In words, a zero is a value of at which the signal's response is nulled.
+A pole is a value of that makes the denominator vanish, after common numerator and denominator factors have been cancelled:
+At a pole, the transform becomes unbounded (it blows up).
+Poles are marked with in the -plane.
+In words, a pole marks a natural mode or resonance of the signal or system.
+Poles vs. zeros at a glance:Poles and zeros give a compact, graphical description of any rational transform:
+Poles locate where the transform blows up — and therefore where the ROC cannot go.
+Zeros locate where the transform vanishes.
+Pole locations alone fix the possible ROC boundaries; the signal's time direction then selects the actual region.
+Pole locations also decide system stability (see §10): for a causal system, every pole must lie in the left half-plane.
+Cancellation ≠ guessing the ROC
+If the numerator and denominator contain a common factor, that factor can be cancelled algebraically. However, the ROC must still be determined from the original signal or the stated convergence conditions; it should not be guessed from a simplified fraction alone.
+These pairs are used repeatedly in the examples and in the property-based method of solving transform questions.For the unit impulse ,The impulse is concentrated مركزة at . In the integral, its sampling property selects the value of the remaining factor at zero:Its ROC is the entire -plane because the result is independent of .The unit-step signal isIts transform isThe upper-limit term approaches zero only when so it will be so it will be Zero.
+Therefore,Do not write only ; include the ROC.Forwe obtainHence,Replacing by givesUse Euler's identities:Applying the frequency-shifting property, or evaluating the integrals, givesandNotice the difference:
+Cosine has in the numerator.
+Sine has in the numerator.
+The frequency-shifting property makes these signals straightforward to transform. Start from the standard pairs:Multiplying a signal by means replacing by .For example, for , use , so replace with :Similarly,A useful example combining linearity and frequency shifting isThe first term transforms toFor the second term, begin with the cosine pair and apply the shift :Therefore,The ROC is the intersection of the two individual ROCs. The more restrictive condition is .The properties let us solve many questions without repeatedly evaluating the defining integral. The most efficient method is always the same:Recognise the operation applied to a signal, then apply the matching property.Each property pairs an operation in the time domain with a simpler operation in the -domain, and states how the ROC changes.IfthenROC: must satisfy the convergence requirements of both terms, so it contains at least the intersection of their ROCs. Cancellation can make the final ROC larger.How to use it: split a sum into separate signals, transform each one, multiply by its coefficient, and combine the results.If , thenROC: unchanged.Start withLetThenA time delay therefore introduces a multiplying factor .Find the transform ofFirst recognise that , and that the given signal is delayed by .
+Therefore,If , thenThe exponential multiplier in the time domain shifts the transform along the real direction of the -plane. Similarly,ROC: shifted by the same amount.SincethenThis is exactly the standard exponential pair derived earlier.If , thenThe time direction is reversed. The ROC is reflected across the imaginary axis: a right-sided ROC becomes left-sided, and vice versa.For a nonzero real constant ,The absolute value is important: it keeps the scaling factor positive even when is negative.
+If , the signal is compressed or expanded in time without reversing its direction.
+If , time reversal is also involved.
+ROC: must be transformed consistently with the substitution .For a complex-valued signal,where denotes complex conjugation.
+For a real-valued signal, this leads to the familiar conjugate symmetry of its transform:where the relevant points belong to the ROC.If , thenStart withDifferentiate with respect to :Therefore,which gives the property. More generally,Find the transform of .
+We knowTherefore,Thus,Under the convergence conditions that make the boundary term vanish,Apply integration by parts:If the boundary term is zero, thenSimilarly, for higher derivatives, under the corresponding boundary conditions,Bilateral, not unilateral
+Important: this is the bilateral-transform property used in the chapter. Do not automatically replace it with the unilateral-Laplace formula that contains initial-condition terms. The transform convention and boundary assumptions matter.
+DefineThe corresponding property iswith the ROC satisfying the convergence requirements of the integrated signal.This property explains why an ideal integrator is represented in the -domain by multiplication by .For two signals,where the Convolution Property statesThis is one of the most useful properties of the Laplace Transform.In the time domain, convolution requires an integral involving shifted versions of two signals. In the -domain, the same operation becomes ordinary multiplication.
+the in the s-Domain called System Transfer Function that is ROC: the product's ROC contains at least the intersection of the individual ROCs, although it can be larger if cancellations occur.The unit-step signal has transformTherefore,From the definition,The unit step is nonzero only whenSo the integral becomesThus, convolution with the unit step performs integration from the remote past up to the current time.This is why an LTI system whose impulse response is acts as an integrator.The bilateral Laplace Transform isStep 1 — Split into its real and imaginary parts. Substitute :Here is a real exponential weight and is the Fourier kernel.Step 2 — Compare with the Fourier Transform.The two expressions become identical when the weight disappears, i.e. when .Step 3 — Set .
+Condition: this holds only if the imaginary axis lies inside the Laplace ROC.
+The Fourier Transform of may not converge, even though the Laplace Transform exists for some other values of .However, is the Fourier Transform of the exponentially weighted signal , whenever the corresponding integral converges.Family of Fourier Transforms
+The Laplace Transform can be understood as a family of Fourier Transforms of exponentially weighted versions of the original signal.
+Suppose the Fourier Transform of a signal is known:If we want the Laplace Transform ofthen the frequency-shifting property givesEquivalently, the Fourier transform of gives the Laplace transform along the vertical line .The key distinction is:
+Fourier Transform: evaluates the transform on the imaginary axis.
+Laplace Transform: allows a general complex value , subject to its ROC.
+The Laplace Transform converts a time-domain signal into its -domain representation:The Inverse Laplace Transform performs the reverse operation:The goal is to recover the original time-domain signal from its transform.Choose a real number such that the vertical linelies inside the ROC.Step 1 — Write the transform on that line. From the Laplace definition,Comparing this with the Fourier kernel , it is exactly the Fourier Transform of the exponentially weighted signal .Step 2 — Apply Fourier inversion. Because the weighted signal has a valid Fourier representation,Step 3 — Undo the weight. Multiply both sides by :Step 4 — Change variables to . Use . The integration follows the vertical line from to . Therefore,This is the Bromwich integral, the inverse Laplace formula. It is simply Fourier inversion evaluated along the vertical line inside the ROC.What the line must satisfy. The integration path is the vertical lineand it must lie entirely inside the ROC.Which value of is allowed? Any real for which the whole vertical line belongs to the ROC is valid, and every such choice gives the same inverse result.Geometric picture. The integral travels vertically through the -plane:
+the real part stays fixed at ,
+the imaginary part sweeps from (bottom) to (top).
+Invalid integration line
+Do not choose a vertical line that passes through a pole or lies outside the ROC.
+In most course problems we do not evaluate the Bromwich integral directly. Instead, we rewrite a rational expression as a sum of simpler terms whose inverse transforms are known pairs.SupposeA useful procedure, worked on a simple example:
+Take with ROC . Proper form. If , perform polynomial long division first. Here , so is already proper — no division needed. Factor the denominator. Factor حلل as far as possible. is already factored; the poles are and . Classify the factors. Identify repeated linear factors and irreducible غير قابل للاختزال quadratic factors. Both factors are distinct linear factors. Write the partial-fraction form. Match the form to each factor type. Find the coefficients. Solve for the unknown constants.
+عن طريق بضرب الطرفين في ال D(s) الي هو ال Denominator الي هو ال , وبعض كده هبدأ اعود بالPoles الي طلعتها قبل كده وهعمل equations وبعد كده solve the equations علشان اجيب ال unknown constants Set ; set . Hence Invert term by term. Apply known inverse-transform pairs. and . Use the ROC. The ROC decides whether each term is right-sided or left-sided. lies right of both poles, so both terms are right-sided. The final result is Ifthen writeIf the denominator contains , include both terms:For a factor of multiplicity , include every power:For a quadratic factor that cannot be factored into real linear factors, use a first-degree numerator:The numerator must be one degree lower than the irreducible quadratic denominator.After writing the partial-fraction form:Stage 1 — Clear the fractions
+Clear denominators. Multiply both sides by the common denominator.
+Pick convenient . Substitute values that make factors zero, when possible (Poles values).
+Stage 2 — Compare and solve
+3. Expand. Expand the remaining expression.
+4. Collect powers of . Group like powers of .
+5. Equate coefficients. Match both sides to form simultaneous equations.
+6. Solve. Solve for the unknown constants.Choosing a method: For simple distinct linear factors, the cover-up method may be convenient. For repeated factors or quadratic terms, coefficient comparison is generally needed.Step 1 — Set up the partial-fraction form. Consider
+Repeated factor needs two terms.
+Irreducible quadratic needs a linear numerator.
+Therefore we writeStep 2 — Clear denominators and find the coefficients. Multiply both sides by :Expand each product:Collect equal powers of :Equate with the left side: Solving gives the coefficients:Step 3 — Write the decomposition. Substituting the coefficients,Step 4 — Invert term by term. Assume the right-sided ROC . Using the standard inverse pairs,Therefore,The ROC is essential here: it tells us to use the right-sided versions of the inverse-transform pairs.A continuous-time LTI system can be represented by:
+Input: Output: Impulse response: The impulse response is the output produced when the input is the unit impulse: Sincethe system's output becomes . That is why is called the impulse response.
+For a general input, the output of an LTI system isGoal: describe an LTI system in the -domain, independently of its input.Starting from the convolution relation , take the Laplace Transform of both sides. Convolution in time becomes multiplication in : Therefore, rearranging,under the zero-initial-condition assumptions used for the transfer-function representation.Key property. The transfer function is simply the Laplace Transform of the impulse response:It describes the system itself, independently of the particular input.The lecture uses lowercase letters for time-domain signals and uppercase letters for their -domain transforms:Goal: obtain from an LTI system's differential equation.Consider the system equationStep 1 — Transform both sides. Take the bilateral Laplace Transform, using the differentiation property (valid under the required boundary assumptions):Step 2 — Factor out and :Step 3 — Rearrange into the ratio:Hence,This is the system transfer function.When given a linear constant-coefficient differential equation:Transform:
+Take the Laplace Transform of every term.
+Replace each time derivative using the differentiation property.
+Solve for the ratio:
+3. Group all terms containing on one side.
+4. Group all terms containing on the other side.
+5. Factor and .
+6. Divide to obtain .If the input and transfer function are known,Then take the Inverse Laplace Transform to obtain .SupposeandTheir transforms areTherefore,For , use partial fractions:Solving,Thus,Taking the inverse,The strategy: we did not need to calculate the convolution integral directly. We transformed both signals, multiplied them, and inverted the result.If a problem gives and and asks for the impulse response: Find . Find . Calculate Apply the Inverse Laplace Transform: Never divide in the time domain
+Do not divide by in the time domain. The time-domain relationship is convolution, not ordinary multiplication.
+Definition: A system is causal if its output does not depend on future input values.LTI condition: For an LTI system, this is equivalent to its impulse response being right-sided:-domain consequence: For a rational transfer function , a right-sided impulse response has an ROC to the right of the rightmost pole. Therefore, for a rational causal system, the ROC is the right-half-plane region extending rightward from the rightmost pole.المفروض الفكره كلها لو الSystem بيكون causal يعني الImpulse Response بتاعتها Right sided only ده معناه ان الSystem ده في ال S-Domain هيكون الRoc بتاعه هيكون Right Half Plane .
+الفكره كلها لو الSystem في ال S-Domain بيكون Rational سعتها ممكن يكون في Poles (المقام بيساوي صفر ) سعتها الRoc بتاعنا هيبقا يمين الPole الي موجود في اقصي اليمين the right of the rightmost pole
+لو الsystem بيكون causal يبقا الRoc بتاعتنا Right Half Plane
+ولكن العكس مش صحيح لو الRoc بتاعتنا Right Half Plane ده مش معناه انه causal
+Careful with the converse
+The converse statement must be used carefully: a right-half-plane ROC alone does not establish causality unless the relevant rational-transform and signal assumptions are satisfied.
+Definition: An LTI system is BIBO stable if every bounded input produces a bounded output.
+Time-domain condition: For a continuous-time LTI system, the impulse-response condition isThis is ==absolute integrability ==of the impulse response.Laplace condition: In Laplace terms, the system is stable if the ROC of includes the entire imaginary axis:Rational causal case: For a rational causal system, this is equivalent to all poles lying strictly in the left half-plane:Scope of the rule: This final pole-location rule is specifically for rational causal systems. For a general two-sided system, use the ROC condition directly.Two different questions:
+Causality concerns whether the system depends on future inputs.
+Stability concerns whether bounded inputs produce bounded outputs.
+Key point — the properties are independent: A causal system is not automatically stable. A stable system is not automatically causal.Why it matters: For a rational causal system, the pole locations make the stability test particularly convenient.A block diagram is a graphical representation of a system or subsystem. It shows how signals pass through components and how components are interconnected.The main purpose of block-diagram algebra is to replace a complicated interconnected system with an equivalent, simpler representation while preserving its input-output relationship.A block represents a component or subsystem with a transfer function.
+If its input is and its transfer function is , then its output isY(s)=A(s)+B(s)-C(s)\boxed{
+e^{-st_0}
+}x(t-t_0)\xleftrightarrow{\mathcal L}e^{-st_0}X(s)\boxed{
+\frac{1}{s}
+}Y(s)=\frac{1}{s}X(s)\boxed{s}Y(s)=sX(s)V(s)=H_1(s)X(s)Y(s)=H_2(s)V(s)Y(s)=H_2(s),H_1(s),X(s)\boxed{
+H_{\mathrm{eq}}(s)=H_1(s)H_2(s)
+}
+H_{\mathrm{eq}}(s)=H_1(s)H_2(s)\cdots H_n(s)
+$$
+<br>Idea: Two blocks are in parallel when they receive the same input and their outputs are added at a summing point.<img src="blob:/9bf0ca32-2049-4dba-b8ea-9b57fc51b177" referrerpolicy="no-referrer" target="_self" class="is-unresolved">
+Step 1 — each branch: Both blocks see , so each produces its own output:Step 2 — add the outputs: The summing point adds the two branches:Step 3 — factor the common input: Both terms contain , soEquivalent transfer function: The blocks' transfer functions simply add:If a branch is subtracted
+When the summing point has a − sign on one branch, use subtraction instead of addition, e.g. .
+Idea: A feedback system sends part of its output back to the input summing point, where it is compared with the input.<br>Columns<img src="blob:/ca09284b-7554-4155-b1de-874551778a75" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><img src="blob:/cab33ba0-2ed6-491e-89ff-883a23865737" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 363px; max-width: 100%;">Signals in the loop: — external input. — output. — error signal: input minus the fed-back signal. — forward-path transfer function. — feedback-path transfer function.
+Step 1 — compare at the summing point: the fed-back signal is subtracted from :Step 2 — forward path: the error passes through :Step 3 — substitute and expand:Step 4 — collect the terms:Closed-loop transfer function: dividing by the bracket givesOnly change: the summing point adds the feedback instead of subtracting it:Following the same four steps givesThe sign rule is set by the summing point Negative feedback (feedback subtracted) → denominator Positive feedback (feedback added) → denominator Why it matters: Moving a summing point changes the path each signal travels, so extra factors are needed to keep the same input-output relationship.Test for any move: expand both arrangements and check that they give the same .<br><img src="blob:/5bb95708-2d13-4dad-955f-43072b6374b8" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 587px; max-width: 100%;">
+Original: the inputs are added first, then the sum passes through :Expand: the block multiplies every term:So in the new position, the branch must also pass through — otherwise would no longer be scaled.Rule
+Moving a summing point after a block: multiply every other input branch by the block transfer function.
+<br><img src="blob:/feb4f8c4-3f24-4543-83cf-93eefa8dbd8e" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 626px; max-width: 100%;">
+Original: here only passes through the block:Reverse the step: in the new position does pass through , so it must be pre-divided to cancel that gain:Rule
+Moving a summing point before a block: divide every other input branch by the block transfer function.
+Quick memory aid
+Move the summing point in the direction of signal flow (downstream) → multiply by . Move it against the flow (upstream) → divide by .
+A take-off point copies a signal, so moving it across a block changes the value seen by one or more branches.<br><img src="blob:/7cd4150e-6629-4a87-9537-d646b28723db" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 617px; max-width: 100%;">
+Originally, the branch taken after the block carriesIf the take-off point is moved before the block, the copied signal is only . To preserve the original branch value, insert a block in that branch.Rule
+When moving a take-off point before a block, place a copy of the block transfer function in each branch that must retain the original post-block signal.
+<br><img src="blob:/f10230cf-5ed3-4742-83ed-41b2eef381f3" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 542px; max-width: 100%;">
+Originally, the branch taken before the block carries . After moving the take-off point to the block output, the copied signal becomes .To preserve the original branch value, insert in the branch that requires .Rule
+When moving a take-off point after a block, place in the branch that must preserve the original pre-block signal.
+The safest method: do not memorise the rules blindly. Write the signal value in every branch before and after the movement, then make the two representations equal.The idea: simplify a complicated diagram by applying the reduction rules one at a time, and repeat until only one equivalent block remains.Reduction procedure:
+Series-connected blocks → combine by multiplying their transfer functions.
+Parallel-connected blocks → combine by adding or subtracting their transfer functions.
+Simple feedback loops → reduce using the feedback formula.
+Summing points or take-off points → move them only when necessary, applying the correct compensating factors.
+Repeat the process until the diagram becomes one equivalent block.
+If several branches remain
+Reduce them separately, then combine their contributions at the end.
+The main principle
+The equivalent diagram must preserve the original relationship between the external input and output.
+Goal: convert a rational transfer function into a block diagram.A general transfer function isKey step: divide the numerator and denominator by the highest power of in the denominator, so the expression is written using powers of .Result: the structure can be built using integrators, multipliers, and summing points.
+ملاحظة مهمة: هذه الطريقة تكون مباشرة عندما تكون درجة البسط أقل من أو تساوي درجة المقام، وهذا يسمى Proper Transfer Function. لو درجة البسط أكبر، قد نحتاج أولاً إلى Polynomial Division أو Differentiators.Common representations:
+Direct form: the transfer-function coefficients are arranged to realise the required input-output relationship.
+Series or cascade form: the transfer function is factored into smaller sections connected in series.
+Parallel form: the transfer function is decomposed into simpler terms connected in parallel, often using partial fractions.<br>
+<img src="blob:/2c4215c8-3bfd-4e15-80c1-698f505bffda" referrerpolicy="no-referrer" target="_self" class="is-unresolved">
+Note: these forms can represent the same transfer function even though their internal block diagrams look different.
+Disadvantages of differentiators:
+They are difficult to implement.
+They are sensitive to noise.
+Preferred: an integrator-based structure. Algebraic rearrangement allows powers of to be represented through integrator chains and suitable feedback paths.The goal
+Preserve the same overall transfer function while choosing a convenient internal structure.
+<br>The handwritten notes use an electrical circuit to demonstrate how Laplace Transform and block-diagram methods simplify a subsystem.<img src="blob:/7d1ab6b5-41b1-453c-998e-506bef9e8127" referrerpolicy="no-referrer" target="_self" class="is-unresolved">
+Consider a series RLC circuit with:
+Resistance Inductance Capacitance Input voltage Output voltage , measured across the capacitor
+Assumption: zero initial conditions.Goal: find the equivalenttransfer functionTwo routes, one answer
+Solve the circuit directly in the -domain with KVL, or build its block diagram and reduce it as a negative-feedback system. Both give the same .
+<br><img src="blob:/ab97fa31-c4c2-4bb7-8678-58f0071721c0" referrerpolicy="no-referrer" target="_self" class="is-unresolved">
+Step 1 — replace each component by its -domain relationship:Output: measured across the capacitor, soKVL: the input voltage equals the sum of the voltage drops:Step 2 — substitute the component relationships:Step 3 — factor out the current:Step 4 — write the output voltage:Step 5 — divide the output by the input:Step 6 — multiply numerator and denominator by :<br><img src="blob:/039a4949-6ca1-458a-8e2b-f29cc7a44522" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 940px; max-width: 100%;">
+Step 1 — write the same circuit equations in a feedback-friendly form:The output is subtracted from the input , so the loop is negative feedback.Step 2 — translate each equation into blocks: is formed at a summing point (minus sign on the feedback input).
+This difference passes through to produce . passes through to produce .
+Step 3 — cascade the two forward blocks into a single forward path:The output is fed back directly, so the feedback path isStep 4 — apply the negative-feedback reduction formula:Substitute and :Multiply numerator and denominator by :Negative feedback sign
+The denominator is — a plus sign. Use only for positive feedback.
+Check: Method 2 gives exactly the same as Method 1. ✅The whole circuit reduces to one block:Key advantage: the circuit can now be replaced by a single block with transfer function . A complicated subsystem can be analysed through one equivalent input-output relationship.<br><img src="blob:/64bb697c-2684-4dac-ac5c-7174e9f1119e" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><br><img src="blob:/a72e381f-0a78-44be-916c-1e9cacdce6bc" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 739px; max-width: 100%;"><br><img src="blob:/17f504ce-1f4f-4053-9931-d1a7d5d51cf4" alt="" referrerpolicy="no-referrer" target="_self" class="is-unresolved" style="width: 808px; max-width: 100%;">Common representations:
+Direct form: the transfer-function coefficients are arranged to realise the required input-output relationship.
+Series or cascade form: the transfer function is factored into smaller sections connected in series.
+Parallel form: the transfer function is decomposed into simpler terms connected in parallel, often using partial fractions.<br>
+<img src="blob:/b89bffab-2799-4049-a602-630c8e6fd5be" referrerpolicy="no-referrer" target="_self" class="is-unresolved">
+<br><img src="blob:/1ef3adc8-4045-4a90-9c34-09dcbeb82927" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><br><img src="blob:/955a749a-e94a-4f21-8890-968997140ba5" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><br><img src="blob:/0d1a0dfe-dc19-489c-ad69-c565ff264b18" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><img src="blob:/574be3b7-68ed-4f5f-8fb2-0e0615de1e43" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><br><img src="blob:/06c79341-e748-4c86-9fa7-cd689ce36861" referrerpolicy="no-referrer" target="_self" class="is-unresolved"><img src="blob:/99c339e8-3072-44fd-a8b1-dd950eba0f78" referrerpolicy="no-referrer" target="_self" class="is-unresolved">
+How to use this section: read the question, decide what it is asking for, then follow the matching recipe.
+Goal: convert into , together with its ROC.
+Identify the structure of the signal (sum, product, shifted, scaled...).
+Match a standard pair for the basic component.
+Check for modifiers: multiplied by ? by an exponential? shifted in time?
+Handle sums by applying linearity term by term.
+Use the properties instead of integrating from scratch.
+State the ROC — never omit it.
+Goal: find the set of values where converges.
+Classify the signal as right-sided, left-sided, or two-sided.
+Find the poles from the denominator.
+Apply the ROC rule for that type.
+Verify that no pole lies inside the ROC.
+For a sum: intersect the component ROCs, then check whether cancellation enlarges it.
+Goal: recover from .
+Check properness الملاءمة of the rational function.
+Factor the denominator.
+Write the partial-fraction form matching each factor type.
+Compute the coefficients carefully.
+Match each term to a standard inverse pair.
+Use the ROC to pick the right-sided or left-sided version.
+If a differential equation is given:
+Transform both sides.
+Replace derivatives by powers of (under the stated bilateral-transform assumptions).
+Collect the terms.
+Collect the terms.
+Divide: .
+If input and output signals are given:If the impulse response is given:Key relation:Steps:
+Find from the input.
+Find from the system.
+Multiply and .
+Simplify with partial fractions if necessary.
+Invert the result to obtain .
+Goal: collapse the diagram into one equivalent transfer function.
+Spot simple series connections.
+Spot simple parallel connections.
+Spot feedback loops.
+Reduce the simplest structures first.
+Shift summing points or take-off points only when needed.
+Preserve the signal value in every branch.
+Repeat until one equivalent block remains.
+The vertical line must lie inside the ROC.This requires the imaginary axis to lie in the Laplace ROC.Read this before the exam
+These are the mistakes that cost marks most often. Forgetting the ROC. The algebraic expression alone may correspond to more than one time-domain signal.
+Assuming the same rational expression always means the same signal. The right-sided and left-sided exponential examples prove otherwise.
+Including a pole in the ROC. A genuine pole cannot belong to the convergence region.
+Confusing and . The real part controls exponential convergence; the imaginary part controls oscillation.
+Using the Fourier Transform without checking convergence. The imaginary axis must lie in the Laplace ROC.
+Using the wrong sign in time shifting. gives .
+Using the wrong sign in frequency shifting. gives .
+Forgetting the negative sign in multiplication by time. gives .
+Confusing time differentiation with differentiation with respect to . They are different properties.
+Dividing time-domain output by time-domain input to find a transfer function. Use in the transform domain.
+Using partial fractions without the correct form. Repeated linear factors need multiple terms, and irreducible quadratic factors need linear numerators.
+Ignoring the ROC during inverse transformation. It determines whether a term is right-sided or left-sided.
+Moving a summing point or take-off point without compensating factors. Always preserve the signal value in each branch.
+Using the wrong feedback sign. Negative feedback gives ; positive feedback gives .
+Claiming that every right-half-plane ROC proves causality. For rational systems, causality and the ROC are linked through the pole structure, but the signal assumptions still matter.
+The chapter is easier to understand when its main ideas are viewed as one connected process:
+The Laplace Transform converts a continuous-time signal into a complex-domain representation .
+The ROC tells us where that representation is valid and helps distinguish signals that share the same algebraic expression.
+Poles and zeros describe the rational transform, while pole locations constrain the ROC.
+Transform properties turn time shifts, exponential multiplication, differentiation, integration, and convolution into simpler operations.
+The Fourier Transform is obtained by evaluating the Laplace Transform on the imaginary axis, provided that axis lies in the ROC.
+The Inverse Laplace Transform recovers the time-domain signal; in practical rational problems, partial fractions are often the most convenient method.
+For an LTI system, convolution in time becomes multiplication in the -domain.
+The transfer function describes the system's input-output behaviour.
+Block-diagram algebra uses transfer functions to simplify interconnected systems without changing their overall behaviour.
+The ROC also connects the mathematical transform to physical system properties such as causality and stability.
+The big picture
+The Laplace Transform is not just a formula for integration. It is a framework that connects signals, convergence, system behaviour, and algebraic analysis in one domain.
+<br><a class="internal-link" href="faculty-content/first-term-in-the-third-year/signals-and-systems/questions/question-for-the-laplace-transformation.html" data-href="Question for the Laplace Transformation" target="_self" rel="noopener nofollow">Question for the Laplace Transformation</a>]]></description><link>laplace-transform.html</link><guid isPermaLink="false">Faculty Content/First Term in The Third Year/Signals and Systems/Laplace Transform.md</guid><pubDate>Wed, 23 Dec 2026 14:37:14 GMT</pubDate><enclosure url="." length="0" type="false"/><content:encoded>&lt;figure&gt;&lt;img src="."&gt;&lt;/figure&gt;</content:encoded></item></channel></rss>
